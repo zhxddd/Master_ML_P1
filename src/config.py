@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "enfermedad_cardiovascular.csv"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "docs" / "figures"
+SPLIT_PATH = ROOT / "data" / "split.json"
 
 # Reproducibilidad
 SEED = 42
@@ -38,3 +39,7 @@ ORDINAL_COLS = {
 }
 CATEGORICAL_COLS = NOMINAL_COLS + list(ORDINAL_COLS)
 FEATURES = NUMERIC_COLS + BINARY_COLS + CATEGORICAL_COLS
+
+#Esquema de validacion
+N_OUTER = 10
+N_INNER = 5
