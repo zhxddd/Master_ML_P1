@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "enfermedad_cardiovascular.csv"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "docs" / "figures"
+<<<<<<< HEAD
 PLAUSIBLE_RANGES = {
     "edad":                         (18, 110),     # cohorte adulta; >110 años es excepcional
     "presion_sistolica":            (70, 250),     # mmHg
@@ -27,6 +28,10 @@ PLAUSIBLE_RANGES = {
     "perimetro_cintura":            (50, 180),     # cm
     "hemoglobina_glicosilada":      (3, 20),       # % (NGSP)
 }
+=======
+SPLIT_PATH = ROOT / "data" / "split.json"
+
+>>>>>>> 7a1cdd945817dd83eedc60a84799738d6b2b1c8e
 # Reproducibilidad
 SEED = 42
 TEST_SIZE = 0.2
@@ -59,6 +64,7 @@ ORDINAL_COLS = {
 CATEGORICAL_COLS = NOMINAL_COLS + list(ORDINAL_COLS)
 FEATURES = NUMERIC_COLS + BINARY_COLS + CATEGORICAL_COLS
 
+<<<<<<< HEAD
 PLAUSIBLE_RANGES = {
     "edad": (18, 110),
     "presion_sistolica": (70, 250),
@@ -80,3 +86,7 @@ PLAUSIBLE_RANGES = {
     "perimetro_cintura": (50, 180),
     "hemoglobina_glicosilada": (3, 20),
 }
+=======
+#Esquema de validacion
+N_FOLDS = 10
+>>>>>>> 7a1cdd945817dd83eedc60a84799738d6b2b1c8e
