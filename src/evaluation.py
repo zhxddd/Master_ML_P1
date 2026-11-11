@@ -5,45 +5,15 @@ from pathlib import Path
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import make_scorer, recall_score
 
-from sklearn.pipeline import Pipeline
 from imblearn.pipeline import Pipeline as ImbPipeline
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder, OrdinalEncoder
 from sklearn.base import clone
 from sklearn.model_selection import GridSearchCV
 from src.models import MODELS
 
 from src.config import (
-    N_FOLDS, SEED, NUMERIC_COLS, NOMINAL_COLS, ORDINAL_COLS, BINARY_COLS
+    N_FOLDS, SEED
 )
-
-#########################################
-#Preprocesamiento provisional!!!
-##########################################
-def build_preprocessing_provisional():
-    """
-    Receta mínima para probar run_experiment. Devuelve un ColumnTransformer sin ajustar
-    """
-
-    numericas = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler()),
-    ])
-
-    return ColumnTransformer([
-        ("num", numericas, NUMERIC_COLS),
-        ("nom", OneHotEncoder(handle_unknown="ignore"), NOMINAL_COLS),
-        ("ord", OrdinalEncoder(categories=list(ORDINAL_COLS.values())), list(ORDINAL_COLS)),
-        ("bin", "passthrough", BINARY_COLS),
-    ])
-
-PREPROCESSINGS = {
-    "base": {"pre": build_preprocessing_provisional(), "balance": None},
-    "test" : {"pre": build_preprocessing_provisional(), "balance": "class_weight"}
-}
-###########################################################
-#############################################################
+from src.preprocessing import PREPROCESSINGS
 
 
 SCORING = {"f1_macro": "f1_macro",
@@ -59,7 +29,7 @@ def get_cv(n_splits = N_FOLDS, random_state=SEED):
 
 def build_pipeline(receta, estimador):
     """
-    Monta el Pipeline plano pre -> balance -> post -> clf, sin ajustar.
+    Monta el Pipeline plano pre -> impute -> balance -> post -> clean -> clf, sin ajustar.
 
     receta: una entrada de PREPROCESSINGS, {"pre": ColumnTransformer, "balance": None | "class_weight" | sampler}
     estimador: el modelo sin ajustar
@@ -68,7 +38,11 @@ def build_pipeline(receta, estimador):
     pre = clone(receta['pre'])
     clf = clone(estimador)
 
-    # 2. Paso de balanceo según la receta
+    # Imputación con todas las columnas, después de "pre"
+    impute = receta.get("impute")
+    paso_impute = clone(impute)
+
+    # Paso de balanceo según la receta
     balance = receta["balance"]
 
     if balance is None:
@@ -89,11 +63,17 @@ def build_pipeline(receta, estimador):
     post = receta.get("post")
     paso_post = "passthrough" if post is None else clone(post)
 
+    # Limpieza tras el balanceo (por ejemplo NCR)
+    clean = receta.get("clean")
+    paso_clean = "passthrough" if clean is None else clone(clean)
+
     # Pipeline plano de imblearn
     return ImbPipeline([
         ("pre", pre),
+        ("impute", paso_impute),
         ("balance", paso_balance),
         ("post", paso_post),
+        ("clean", paso_clean),
         ("clf", clf),
     ])
 

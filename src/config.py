@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "enfermedad_cardiovascular.csv"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "docs" / "figures"
-<<<<<<< HEAD
+SPLIT_PATH = ROOT / "data" / "split.json"
+
 PLAUSIBLE_RANGES = {
     "edad":                         (18, 110),     # cohorte adulta; >110 años es excepcional
     "presion_sistolica":            (70, 250),     # mmHg
@@ -28,10 +29,8 @@ PLAUSIBLE_RANGES = {
     "perimetro_cintura":            (50, 180),     # cm
     "hemoglobina_glicosilada":      (3, 20),       # % (NGSP)
 }
-=======
-SPLIT_PATH = ROOT / "data" / "split.json"
 
->>>>>>> 7a1cdd945817dd83eedc60a84799738d6b2b1c8e
+
 # Reproducibilidad
 SEED = 42
 TEST_SIZE = 0.2
@@ -64,29 +63,5 @@ ORDINAL_COLS = {
 CATEGORICAL_COLS = NOMINAL_COLS + list(ORDINAL_COLS)
 FEATURES = NUMERIC_COLS + BINARY_COLS + CATEGORICAL_COLS
 
-<<<<<<< HEAD
-PLAUSIBLE_RANGES = {
-    "edad": (18, 110),
-    "presion_sistolica": (70, 250),
-    "presion_diastolica": (40, 150),
-    "colesterol_total": (70, 700),
-    "colesterol_hdl": (10, 230),
-    "colesterol_ldl": (10, 600),
-    "trigliceridos": (20, 2500),
-    "glucosa_ayunas": (40, 600),
-    "indice_masa_corporal": (12, 80),
-    "frecuencia_cardiaca_reposo": (30, 150),
-    "horas_sueno_diarias": (2, 16),
-    "consumo_alcohol_semanal": (0, 200),
-    "anos_fumador": (0, 90),
-    "proteina_c_reactiva": (0, 300),
-    "acido_urico": (0.5, 20),
-    "clearance_creatinina": (5, 200),
-    "frecuencia_ejercicio_semanal": (0, 7),
-    "perimetro_cintura": (50, 180),
-    "hemoglobina_glicosilada": (3, 20),
-}
-=======
 #Esquema de validacion
 N_FOLDS = 10
->>>>>>> 7a1cdd945817dd83eedc60a84799738d6b2b1c8e
