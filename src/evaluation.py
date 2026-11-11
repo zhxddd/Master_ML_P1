@@ -8,7 +8,7 @@ from sklearn.metrics import make_scorer, recall_score
 from imblearn.pipeline import Pipeline as ImbPipeline
 from sklearn.base import clone
 from sklearn.model_selection import GridSearchCV
-from src.models import MODELS
+from src.models import BASE_MODELS, ENSEMBLE_MODELS
 
 from src.config import (
     N_FOLDS, SEED
@@ -78,12 +78,17 @@ def build_pipeline(receta, estimador):
     ])
 
 
-def run_pair(nombre_modelo, nombre_receta, X, y):
+def run_pair(nombre_modelo, nombre_receta, X, y, ensemble = False):
     """
     Ajusta una pareja (modelo, receta) con GridSearchCV y devuelve
     un DataFrame con una fila por fold de la mejor configuración.
     """
-    estimador, grid = MODELS[nombre_modelo]
+
+    if not ensemble:
+        estimador, grid = BASE_MODELS[nombre_modelo]
+    else:
+        estimador, grid = ENSEMBLE_MODELS[nombre_modelo]
+
     receta = PREPROCESSINGS[nombre_receta]
     pipe = build_pipeline(receta, estimador)
 
@@ -109,7 +114,7 @@ def run_pair(nombre_modelo, nombre_receta, X, y):
     return pd.DataFrame(filas)
 
 
-def run_experiment(modelos, recetas, X, y, ruta):
+def run_experiment(modelos, recetas, X, y, ruta, ensemble = False):
     """
     Ejecuta todas las parejas (modelo, receta) y guarda los resultados en formato largo.
     Si el CSV ya existe, se salta las parejas que ya están calculadas.
@@ -130,7 +135,7 @@ def run_experiment(modelos, recetas, X, y, ruta):
 
             # ejecutarla, y si no es aplicable, avisar y seguir
             try:
-                df = run_pair(nombre_modelo, nombre_receta, X, y)
+                df = run_pair(nombre_modelo, nombre_receta, X, y, ensemble=ensemble)
             except ValueError as e:
                 print(f"Saltada {nombre_modelo} x {nombre_receta}: {e}")
                 continue
