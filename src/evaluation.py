@@ -4,11 +4,13 @@ from pathlib import Path
 
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import make_scorer, recall_score
+from sklearn.ensemble import StackingClassifier
+
 
 from imblearn.pipeline import Pipeline as ImbPipeline
 from sklearn.base import clone
 from sklearn.model_selection import GridSearchCV
-from src.models import BASE_MODELS, ENSEMBLE_MODELS
+from src.models import BASE_MODELS, STACKING_MODELS, ENSEMBLE_MODELS
 
 from src.config import (
     N_FOLDS, SEED
@@ -49,10 +51,17 @@ def build_pipeline(receta, estimador):
         paso_balance = "passthrough"
 
     elif balance == "class_weight":
-        # El modelo tiene que admitir class_weight; si no, la pareja no es aplicable
-        if "class_weight" not in clf.get_params():
-            raise ValueError(f"Revisa {(type(clf).__name__)} puede no tener class_weight")
-        clf.set_params(class_weight = 'balanced')
+        params = clf.get_params()
+
+        if "class_weight" in params:
+            clf.set_params(class_weight="balanced")
+
+        elif isinstance(clf, StackingClassifier):
+            anidados = [p for p in params if p.endswith("__class_weight") and p.count("__") == 1]
+            clf.set_params(**{p: "balanced" for p in anidados})
+
+        else:
+            raise ValueError(f"{type(clf).__name__} no admite class_weight")
         paso_balance = "passthrough"
 
     else:
