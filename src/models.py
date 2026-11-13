@@ -10,13 +10,8 @@ BASE_MODELS = {
     "logreg": (LogisticRegression(solver="saga", max_iter=2000, random_state=SEED), #saga es el unico solver que permite l1 y elasticnet
         [
             {
-                "clf__penalty": ["l1", "l2"],
                 "clf__C": np.logspace(-2, 1, 10),
-            },
-            {
-                "clf__penalty": ["elasticnet"],
-                "clf__C": np.logspace(-2, 1, 10),
-                "clf__l1_ratio": [0.5],  # 0 equivale a l2 y 1 equivale a l1
+                "clf__l1_ratio": [0.0, 0.25, 0.5, 0.75, 1.0],  # 0 equivale a l2 y 1 equivale a l1
             },
         ],
     ),
@@ -29,8 +24,7 @@ BASE_MODELS = {
                                                                     }),
     "SVC": (SVC(random_state=SEED), {"clf__C": np.logspace(-2, 1, 10),
                                 "clf__kernel": ["linear", "poly", "rbf", "sigmoid"],
-                                "clf__gamma": ["scale", "auto"],
-                                "clf__max_iter": [1000, 2000, 3000],}),
+                                "clf__gamma": ["scale", "auto"],}),
 }
 
 ENSEMBLE_MODELS = {
