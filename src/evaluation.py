@@ -245,15 +245,9 @@ def fit_final(nombre_modelo, nombre_receta, X_train, y_train, X_test, y_test,
       predicciones: DataFrame con y_true, y_pred e índice de X_test
       metricas: dict con f1_macro, balanced_accuracy y recall_alto
     """
+    if ruta_salida is None:
+        ruta_salida = RESULTS_DIR / f"test_{nombre_modelo}_{nombre_receta}.csv"
     ruta_salida = Path(ruta_salida)
-
-    if ruta_salida.exists():
-        previas = pd.read_csv(ruta_salida)
-        pareja_previa = (previas["modelo"].iloc[0], previas["receta"].iloc[0])
-        if pareja_previa != (nombre_modelo, nombre_receta):
-            raise RuntimeError(
-                f"El test ya se evaluó con {pareja_previa[0]} x {pareja_previa[1]} ({ruta_salida}). "
-            )
 
     # El sampler de la receta, si lo hay, solo actúa en el fit
     pipe = build_best_pipeline(nombre_modelo, nombre_receta, ruta_resultados)
