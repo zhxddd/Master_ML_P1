@@ -33,11 +33,11 @@ BASE_MODELS = {
 # Hiperparámetros ganadores de cada componente en la receta "base" (results/base_models.csv y results/ensambles.csv)
 STACKING_MODELS = [
     ("logreg", LogisticRegression(solver="saga", C=0.046, l1_ratio=0.0, max_iter=2000, random_state=SEED)),
-    ("rf", RandomForestClassifier(n_estimators=300, max_depth=None, max_features=0.75, min_samples_leaf=3, random_state=SEED)),
+    ("rf", RandomForestClassifier(n_estimators=300, max_depth=10, max_features=None, min_samples_leaf=1, random_state=SEED)),
     ("ada", AdaBoostClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=SEED),
                                n_estimators=1000, learning_rate=0.2, random_state=SEED)),
-    ("lgbm", LGBMClassifier(n_estimators=600, learning_rate=0.1, num_leaves=2, min_child_samples=30,
-                            colsample_bytree=1.0, random_state=SEED, verbose=-1, n_jobs=1)),
+    ("lgbm", LGBMClassifier(n_estimators=500, learning_rate=0.1, max_depth=1,
+                            random_state=SEED, verbose=-1, n_jobs=1)),
     ("svm", SVC(C=0.046, kernel="linear", gamma="scale", random_state=SEED)),
 ]
 
@@ -51,11 +51,9 @@ ENSEMBLE_MODELS = {
     "adaboost": (AdaBoostClassifier(estimator=DecisionTreeClassifier(random_state=SEED), random_state=SEED), {"clf__n_estimators": [200, 500, 1000],
                                                                                                                 "clf__learning_rate": [0.1, 0.2, 0.5, 1.0],
                                                                                                                 "clf__estimator__max_depth": [1, 2, 3, 4]}),
-    "lightgbm": (LGBMClassifier(random_state=SEED, verbose=-1, n_jobs=1), {"clf__n_estimators": [100, 300, 600, 1000],
-                                                                            "clf__learning_rate": [0.01, 0.03, 0.1],
-                                                                            "clf__num_leaves": [2, 4, 8],
-                                                                            "clf__min_child_samples": [10, 30, 60],
-                                                                            "clf__colsample_bytree": [0.5, 1.0]}),
+    "lightgbm": (LGBMClassifier(random_state=SEED, verbose=-1, n_jobs=1), {"clf__n_estimators": [200, 500, 1000], # mismo grid que adaboost
+                                                                            "clf__learning_rate": [0.1, 0.2, 0.5, 1.0],
+                                                                            "clf__max_depth": [1, 2, 3, 4]}),
     "stacking": (StackingClassifier(STACKING_MODELS, final_estimator=LogisticRegression(max_iter=3000, random_state=SEED), cv=5), 
                                     {"clf__final_estimator__C": [0.1, 1, 10]})
 }
