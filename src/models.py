@@ -30,14 +30,15 @@ BASE_MODELS = {
                                 "clf__gamma": ["scale", "auto"],}),
 }
 
+# Hiperparámetros ganadores de cada componente en la receta "base" (results/base_models.csv y results/ensambles.csv)
 STACKING_MODELS = [
-    ("logreg", LogisticRegression(max_iter=3000, random_state=SEED)),
-    ("rf", RandomForestClassifier(n_estimators=300, max_depth=None,max_features=0.75, min_samples_leaf=3, random_state=SEED)),
+    ("logreg", LogisticRegression(solver="saga", C=0.046, l1_ratio=0.0, max_iter=2000, random_state=SEED)),
+    ("rf", RandomForestClassifier(n_estimators=300, max_depth=None, max_features=0.75, min_samples_leaf=3, random_state=SEED)),
     ("ada", AdaBoostClassifier(estimator=DecisionTreeClassifier(max_depth=2, random_state=SEED),
                                n_estimators=1000, learning_rate=0.2, random_state=SEED)),
-    ("lgbm", LGBMClassifier(n_estimators=600, learning_rate=0.1, num_leaves=2,
-                            random_state=SEED, verbose=-1, n_jobs=1)),
-    ("svm", SVC(random_state=SEED)),
+    ("lgbm", LGBMClassifier(n_estimators=600, learning_rate=0.1, num_leaves=2, min_child_samples=30,
+                            colsample_bytree=1.0, random_state=SEED, verbose=-1, n_jobs=1)),
+    ("svm", SVC(C=0.046, kernel="linear", gamma="scale", random_state=SEED)),
 ]
 
 ENSEMBLE_MODELS = {

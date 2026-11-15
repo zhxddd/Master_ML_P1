@@ -85,7 +85,7 @@ def build_preprocessing(transformacion=True):
     ).set_output(transform="pandas")
 
 
-def build_imputer(metodo="median"):
+def build_imputer(metodo="mean"):
     """Paso "impute": imputa con todas las columnas juntas, después de "pre"."""
     imputadores = {
         "median": SimpleImputer(strategy="median"),
@@ -120,13 +120,13 @@ def build_smote():
 PREPROCESSINGS = {
     "base": {
         "pre": build_preprocessing(),
-        "impute": build_imputer("median"),
+        "impute": build_imputer("mean"),
         "balance": None,
         "post": build_post(),
     },
     "sin_transformar": {
         "pre": build_preprocessing(transformacion=False),
-        "impute": build_imputer("median"),
+        "impute": build_imputer("mean"),
         "balance": None,
         "post": build_post(),
     },
@@ -138,19 +138,19 @@ PREPROCESSINGS = {
     },
     "cw": {
         "pre": build_preprocessing(),
-        "impute": build_imputer("median"),
+        "impute": build_imputer("mean"),
         "balance": "class_weight",
         "post": build_post(),
     },
     "smote_nc": {
         "pre": build_preprocessing(),
-        "impute": build_imputer("median"),
+        "impute": build_imputer("mean"),
         "balance": build_smote(),
         "post": build_post(),
     },
     "smote_ncr": {
         "pre": build_preprocessing(),
-        "impute": build_imputer("median"),
+        "impute": build_imputer("mean"),
         "balance": build_smote(),
         "post": build_post(),
         "clean": NeighbourhoodCleaningRule(n_neighbors=3),
