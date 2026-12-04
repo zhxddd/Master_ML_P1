@@ -30,4 +30,19 @@ FESTIVOS = [
     "2023-10-12", "2023-11-01", "2023-12-06", "2023-12-08", "2023-12-25",
 ]
 
+# Festivos no nacionales compartidos por muchas comunidades autónomas (2021-2023):
+# Jueves Santo, Lunes de Pascua y el traslado al lunes de la Navidad de 2022
+# (25/12/2022 cayó en domingo)
+FESTIVOS_REGIONALES = [
+    "2021-04-01", "2022-04-14", "2023-04-06",  # Jueves Santo
+    "2021-04-05", "2022-04-18", "2023-04-10",  # Lunes de Pascua
+    "2022-12-26",                              # traslado de Navidad
+]
+
+# Selección de variables (sale de 2_FEAT)
+LAGS = 14  # retardos de demanda_real: y_t, ..., y_{t-13}
+EXOG_COLS = [  # variables de calendario de src/features.py, usadas como exógenas
+    "dia_semana", "dia_festivo", "no_laborable", "dia_anyo_sin", "dia_anyo_cos", "mes",
+]
+
 SEED = 42
