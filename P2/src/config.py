@@ -18,7 +18,7 @@ N_TEST = {
     "test_26sem": 26 * 7, # 03/07/2023 - 31/12/2023
     "test_52sem": 52 * 7, # 02/01/2023 - 31/12/2023
 }
-PARTICION = "test_26sem"                     # opción por defecto
+PARTICION = "test_26sem" # opción por defecto
 
 # Festivos nacionales comunes (2021-2023)
 FESTIVOS = [
@@ -28,6 +28,7 @@ FESTIVOS = [
     "2022-10-12", "2022-11-01", "2022-12-06", "2022-12-08", "2022-12-25",
     "2023-01-01", "2023-01-06", "2023-04-07", "2023-05-01", "2023-08-15",
     "2023-10-12", "2023-11-01", "2023-12-06", "2023-12-08", "2023-12-25",
+    "2024-01-01", "2024-01-06",
 ]
 
 # Festivos no nacionales compartidos por muchas comunidades autónomas (2021-2023):
