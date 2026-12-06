@@ -44,6 +44,13 @@ def medidas_backtesting(predicciones, y, y_train, excluir=None, m=7):
         p = p[~p.index.isin(excluir)]
     return medidas_error(y.loc[p.index], p["pred"], y_train, m)
 
+def evaluar(nombre, forecaster, modelos, resultados, cv, y_train, imputados, exog_train ):
+    """Backtesting en validación, medidas de error y registro del modelo."""
+    pred = backtesting_modelo(forecaster, y_train, cv, exog=exog_train)
+    resultados[nombre] = medidas_backtesting(pred, y_train, y_train, excluir=imputados)
+    modelos[nombre] = forecaster
+    return pd.Series(resultados[nombre], name=nombre)
+
 
 def errores_por_paso(predicciones, y, excluir=None, metrica=mean_absolute_error):
     """
