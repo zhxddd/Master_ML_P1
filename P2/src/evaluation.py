@@ -12,7 +12,7 @@ from src.config import TARGET
 
 def escala_mase(y_train, m=7):
     """
-    Denominador del MASE: MAE del naïve estacional de periodo m en entrenamiento
+    Denominador del MASE: MAE del naive estacional de periodo m en entrenamiento
     """
     y = np.asarray(y_train, dtype=float)
     return np.mean(np.abs(y[m:] - y[:-m]))
@@ -21,7 +21,7 @@ def escala_mase(y_train, m=7):
 def medidas_error(y_true, y_pred, y_train, m=7):
     """
     ME (sesgo), MAE, RMSE, MAPE y MASE con denominador estacional de periodo m,
-    con e = real - predicción (ME > 0: el modelo subpredice)
+    con e = real - prediccion
     """
     y_true = np.asarray(y_true, dtype=float)
     e = y_true - np.asarray(y_pred, dtype=float)
@@ -37,19 +37,12 @@ def medidas_error(y_true, y_pred, y_train, m=7):
 def medidas_backtesting(predicciones, y, y_train, excluir=None, m=7):
     """
     Medidas de error de las predicciones de un backtesting, sin los días de
-    `excluir` (por ejemplo, los días con demanda_real imputada)
+    excluir (por ejemplo, los días con demanda_real imputada)
     """
     p = predicciones
     if excluir is not None:
         p = p[~p.index.isin(excluir)]
     return medidas_error(y.loc[p.index], p["pred"], y_train, m)
-
-def evaluar(nombre, forecaster, modelos, resultados, cv, y_train, imputados, exog_train ):
-    """Backtesting en validación, medidas de error y registro del modelo."""
-    pred = backtesting_modelo(forecaster, y_train, cv, exog=exog_train)
-    resultados[nombre] = medidas_backtesting(pred, y_train, y_train, excluir=imputados)
-    modelos[nombre] = forecaster
-    return pd.Series(resultados[nombre], name=nombre)
 
 
 def errores_por_paso(predicciones, y, excluir=None, metrica=mean_absolute_error):
@@ -71,7 +64,7 @@ def backtesting_modelo(forecaster, datos, cv, exog=None, **kwargs):
     """
     Backtesting de un predictor univariante (sobre datos[TARGET]) o
     multivariante (sobre todas las columnas de `datos`). Ajusta la
-    diferenciación de `cv` a la del predictor, para usar las mismas
+    diferenciación de cv a la del predictor, para usar las mismas
     particiones con todos los modelos. Devuelve solo las predicciones.
     """
     cv = deepcopy(cv)

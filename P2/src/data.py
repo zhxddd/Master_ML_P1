@@ -47,23 +47,15 @@ def load_split(particion=PARTICION, path=SPLIT_PATH):
     return pd.Timestamp(p["inicio_val"]), pd.Timestamp(p["inicio_test"])
 
 
-def get_train_test_split(particion=PARTICION, exog_cols=None, data_path=DATA_PATH, split_path=SPLIT_PATH):
+def get_train_test_split(particion=PARTICION, data_path=DATA_PATH, split_path=SPLIT_PATH):
     """
     Separa la serie en train (entrenamiento + validación) y test según las fechas
-    guardadas. Si se indican exog_cols, devuelve también las exógenas recortadas
-    a las mismas fechas; si no, exog_train y exog_test son None.
+    guardadas.
     """
     df = load_data(data_path)
     _, inicio_test = load_split(particion, split_path)
     fin_train = inicio_test - pd.Timedelta(days=1)
-
-    y_train, y_test = df[TARGET].loc[:fin_train], df[TARGET].loc[inicio_test:]
-
-    exog_train = exog_test = None
-    if exog_cols is not None:
-        exog_train, exog_test = df[exog_cols].loc[:fin_train], df[exog_cols].loc[inicio_test:]
-
-    return y_train, y_test, exog_train, exog_test
+    return df[TARGET].loc[:fin_train], df[TARGET].loc[inicio_test:]
 
 
 def get_imputed_days(data_path=DATA_PATH):
